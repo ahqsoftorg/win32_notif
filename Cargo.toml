@@ -1,8 +1,8 @@
 [package]
 name = "win32_notif"
-version = "0.15.3"
+version = "0.16.0"
 edition = "2021"
-rust-version = "1.82"
+rust-version = "1.85"
 description = "Wrapper around Windows UWP XAML (WinRT) Notification api"
 license = "Apache-2.0"
 repository = "https://github.com/ahqsoftorg/win32_notif"
@@ -21,7 +21,7 @@ targets = [
 ]
 
 [dependencies]
-windows = { version = "~0.62", features = [
+windows = { version = "^0.101", features = [
   "UI_Notifications",
   "Win32_UI_Notifications",
   "Win32_UI_Shell",
@@ -32,19 +32,18 @@ windows = { version = "~0.62", features = [
   "Foundation_Collections",
   "ApplicationModel",
 ] }
-windows-core = "~0.62"
-windows-registry = { version = "~0.6", optional = true }
+windows-core = "^0.101"
+windows-registry = { version = "^0.101", optional = true }
 
 [features]
-default = ["registration"]
+default = []
 
 # Register your AUMID in win32 registry
 registration = ["dep:windows-registry"]
 
-# Compatibility purposes
-# Stability not guaranteed
+# Exposes "unsafe by design" APIs
 unsafe = ["experimental"]
 
 # Allows you to access the underlying experimental apis
-# Stability not guaranteed
+# May/May Not be stable later
 experimental = []

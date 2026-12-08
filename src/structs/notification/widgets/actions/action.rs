@@ -4,6 +4,7 @@ use crate::{notification::ActionableXML, ToXML};
 
 use super::ActionElement;
 
+#[derive(Debug, Clone)]
 #[allow(non_snake_case)]
 /// Learn More Here
 /// <https://learn.microsoft.com/en-us/uwp/schemas/tiles/toastschema/element-action>
@@ -135,7 +136,7 @@ impl ToXML for ActionButton {
   }
 }
 
-#[derive(Default)]
+#[derive(Default, Debug, Clone, Copy)]
 /// Learn More Here
 /// <https://learn.microsoft.com/en-us/uwp/schemas/tiles/toastschema/element-action>
 pub enum ActivationType {
@@ -155,7 +156,7 @@ impl Into<String> for ActivationType {
   }
 }
 
-#[derive(Default)]
+#[derive(Default, Debug, Clone, Copy)]
 /// Learn More Here
 /// <https://learn.microsoft.com/en-us/uwp/schemas/tiles/toastschema/element-action>
 pub enum AfterActivationBehavior {
@@ -173,7 +174,7 @@ impl Into<String> for AfterActivationBehavior {
   }
 }
 
-#[derive(Default)]
+#[derive(Default, Debug, Clone, Copy)]
 /// Learn More Here
 /// <https://learn.microsoft.com/en-us/uwp/schemas/tiles/toastschema/element-action>
 pub enum HintButtonStyle {

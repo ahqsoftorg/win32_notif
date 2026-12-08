@@ -1,5 +1,6 @@
 use crate::ToXML;
 
+#[derive(Debug, Clone)]
 /// Learn More About this here
 /// <https://learn.microsoft.com/en-us/uwp/schemas/tiles/toastschema/element-audio>
 pub struct Audio {
@@ -29,7 +30,7 @@ impl ToXML for Audio {
   }
 }
 
-#[derive(Default)]
+#[derive(Default, Debug, Clone, Copy)]
 /// Learn More About it here
 /// <https://learn.microsoft.com/en-us/uwp/schemas/tiles/toastschema/element-audio>
 pub enum Src {

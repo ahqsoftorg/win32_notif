@@ -6,7 +6,7 @@ use windows::{
 
 use crate::notification::PartialNotification;
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct ToastFailedArgs {
   pub error: Option<String>,
 }

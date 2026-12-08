@@ -4,6 +4,7 @@ use crate::{map, notification::ActionableXML, ToXML};
 
 use super::ActionElement;
 
+#[derive(Debug, Clone)]
 #[allow(non_snake_case)]
 /// Learn more here
 /// <https://learn.microsoft.com/en-us/uwp/schemas/tiles/toastschema/element-input>
@@ -15,6 +16,7 @@ pub struct Input {
   r#type: String,
 }
 
+#[derive(Debug, Clone)]
 /// Learn more here
 /// <https://learn.microsoft.com/en-us/uwp/schemas/tiles/toastschema/element-input>
 pub enum InputType {
@@ -90,6 +92,7 @@ impl ToXML for Input {
   }
 }
 
+#[derive(Debug, Clone)]
 /// Learn more here
 /// <https://learn.microsoft.com/en-us/uwp/schemas/tiles/toastschema/element-input>
 pub struct Selection {

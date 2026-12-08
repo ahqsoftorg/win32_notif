@@ -78,7 +78,7 @@ impl ToString for HintAlign {
 }
 
 #[allow(non_snake_case)]
-#[derive(Default)]
+#[derive(Debug, Clone)]
 /// Learn more here
 /// <https://learn.microsoft.com/en-us/uwp/schemas/tiles/toastschema/element-text>
 pub struct Text {
@@ -161,7 +161,13 @@ impl Text {
       lang,
       placement,
       body,
-      ..Default::default()
+
+      align: Default::default(),
+      callScenarioCenterAlign: Default::default(),
+      maxLines: Default::default(),
+      minLines: Default::default(),
+      style: Default::default(),
+      wrap: Default::default(),
     }
   }
 }

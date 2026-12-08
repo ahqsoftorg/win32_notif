@@ -1,9 +1,25 @@
+use std::ops::{Deref, DerefMut};
+
 use crate::ToXML;
 
+#[derive(Debug, Clone)]
 /// Learn more about it here
 /// <https://learn.microsoft.com/en-us/uwp/schemas/tiles/toastschema/element-commands>
 pub struct Commands {
   widgets: Vec<Command>,
+}
+
+impl Deref for Commands {
+  type Target = Vec<Command>;
+  fn deref(&self) -> &Self::Target {
+    &self.widgets
+  }
+}
+
+impl DerefMut for Commands {
+  fn deref_mut(&mut self) -> &mut Self::Target {
+    &mut self.widgets
+  }
 }
 
 impl Commands {
@@ -21,6 +37,7 @@ impl IntoIterator for Commands {
   }
 }
 
+#[derive(Debug, Clone)]
 /// Learn more about it here
 /// <https://learn.microsoft.com/en-us/uwp/schemas/tiles/toastschema/element-command>
 pub struct Command {
@@ -44,6 +61,7 @@ impl Command {
   }
 }
 
+#[derive(Debug, Clone, Copy)]
 pub enum CommandId {
   Snooze,
   Dismiss,

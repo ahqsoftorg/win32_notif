@@ -1,14 +1,14 @@
 use std::collections::HashMap;
 
 use windows::{
+  core::{Error, IInspectable, Interface, Ref, HSTRING},
   Foundation::{IReference, TypedEventHandler},
   UI::Notifications::{ToastActivatedEventArgs, ToastNotification},
-  core::{Error, HSTRING, IInspectable, Interface, Ref},
 };
 
 use crate::notification::PartialNotification;
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct ToastActivatedArgs {
   pub button_id: Option<String>,
   pub user_input: HashMap<String, String>,
@@ -16,7 +16,10 @@ pub struct ToastActivatedArgs {
 
 impl ToastActivatedArgs {
   pub(crate) fn new(args: ToastActivatedEventArgs) -> Self {
-    let argument = args.Arguments().ok().and_then(|x| Some(x.to_string()));
+    let argument = args
+      .Arguments()
+      .ok()
+      .and_then(|x| Some(x.to_string_lossy()));
     let user_input = args.UserInput().ok().and_then(|x| Some(x.into_iter()));
 
     let user_input = user_input.and_then(|x| {
@@ -24,13 +27,13 @@ impl ToastActivatedArgs {
       x.for_each(|x| {
         let _: Option<()> = (|| {
           let key = x.Key().ok()?;
-          let key = key.to_string();
+          let key = key.to_string_lossy();
           let value = x.Value().ok()?;
 
           let value = value.cast::<IReference<HSTRING>>().ok();
-          let value = value?.GetString().ok()?;
+          let value = value?.Value().ok()?;
 
-          let value = value.to_string();
+          let value = value.to_string_lossy();
 
           let _ = val.insert(key, value);
           Some(())

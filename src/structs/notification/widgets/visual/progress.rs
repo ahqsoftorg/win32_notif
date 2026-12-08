@@ -5,6 +5,7 @@ use crate::{
 
 use super::VisualElement;
 
+#[derive(Debug, Clone)]
 #[allow(non_snake_case)]
 /// Learn more here
 /// <https://learn.microsoft.com/en-us/uwp/schemas/tiles/toastschema/element-progress>
@@ -15,6 +16,7 @@ pub struct Progress {
   value: String,
 }
 
+#[derive(Debug, Clone, Copy)]
 pub enum ProgressValue<'a> {
   Percentage(f64),
   BindTo(&'a str),

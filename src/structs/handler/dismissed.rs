@@ -6,7 +6,7 @@ use windows::{
 
 use crate::notification::PartialNotification;
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub enum ToastDismissedReason {
   Unknown(String),
   UserCanceled,

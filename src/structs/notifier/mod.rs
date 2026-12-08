@@ -1,4 +1,4 @@
-use std::{ops::Deref, sync::Arc, thread};
+use std::{ops::Deref, thread};
 
 use windows::{
   core::HSTRING,
@@ -31,7 +31,6 @@ mod activator;
 #[derive(Debug, Clone)]
 pub struct ToastsNotifier {
   _inner: ToastNotifier,
-  app_id: Arc<Box<str>>,
 }
 
 impl Deref for ToastsNotifier {
@@ -123,7 +122,6 @@ impl ToastsNotifier {
     let Some(app_id) = app_id else {
       return Ok(Self {
         _inner: ToastNotificationManager::CreateToastNotifier()?,
-        app_id: Arc::new(Box::from("")),
       });
     };
 
@@ -132,16 +130,12 @@ impl ToastsNotifier {
     let id = HSTRING::from(string.as_ref());
     let _inner = ToastNotificationManager::CreateToastNotifierWithId(&id)?;
 
-    Ok(Self {
-      _inner,
-      app_id: Arc::new(string),
-    })
+    Ok(Self { _inner })
   }
 
   pub fn manager(&self) -> Result<ToastsManager, NotifError> {
     Ok(ToastsManager {
       inner: (ToastNotificationManager::History()?),
-      app_id: self.app_id.clone(),
     })
   }
 
@@ -159,10 +153,6 @@ impl ToastsNotifier {
     )
   }
 
-  pub(crate) fn get_raw_handle(&self) -> &ToastNotifier {
-    &self._inner
-  }
-
   pub unsafe fn as_raw(&self) -> &ToastNotifier {
     &self._inner
   }
@@ -171,7 +161,14 @@ impl ToastsNotifier {
 #[derive(Debug, Clone)]
 pub struct ToastsManager {
   pub(crate) inner: ToastNotificationHistory,
-  pub app_id: Arc<Box<str>>,
+}
+
+impl Deref for ToastsManager {
+  type Target = ToastNotificationHistory;
+
+  fn deref(&self) -> &Self::Target {
+    &self.inner
+  }
 }
 
 impl ToastsManager {

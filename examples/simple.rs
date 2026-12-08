@@ -19,10 +19,10 @@ pub fn main() {
     .with_use_button_style(true)
     .visual(
       Group::new()
-        .with_subgroup(
+        .subgroup(
           SubGroup::new().with_visual(Text::create(0, "Hello World").with_style(HintStyle::Title)),
         )
-        .with_subgroup(
+        .subgroup(
           SubGroup::new().with_visual(
             Text::create(0, "Hello World x2")
               .with_style(HintStyle::Header)

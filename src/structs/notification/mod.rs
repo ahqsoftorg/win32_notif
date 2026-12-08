@@ -15,14 +15,14 @@ use windows::{
   core::HSTRING,
   Data::Xml::Dom::XmlDocument,
   Foundation::{DateTime, IReference, PropertyValue},
-  Globalization::Calendar,
   UI::Notifications::{NotificationData, ToastNotification},
 };
 use windows_core::Interface;
 
-use std::time::Duration;
-
+mod time;
 mod widgets;
+
+pub use time::*;
 pub use widgets::*;
 
 /// This is a partial version of notification
@@ -69,7 +69,7 @@ impl<'a> NotificationImpl for PartialNotification<'a> {
 
 impl<'a> Notification<'a> {
   pub fn show(&self) -> Result<(), NotifError> {
-    Ok(self._notifier.get_raw_handle().Show(&self._toast)?)
+    Ok(self._notifier.Show(&self._toast)?)
   }
 
   pub unsafe fn as_raw(&self) -> &ToastNotification {
@@ -114,7 +114,7 @@ pub struct NotificationBuilder {
   audio: Option<Audio>,
   header: Option<Header>,
   commands: Option<Commands>,
-  expiry: Option<Duration>,
+  expiry: Option<DateAndTime>,
   visual: Vec<Box<dyn ToastVisualableXML>>,
   actions: Vec<Box<dyn ActionableXML>>,
   on_activated: Option<NotificationActivatedEventHandler>,
@@ -186,10 +186,10 @@ impl NotificationBuilder {
   /// ```rust
   /// fn main() {
   ///   let builder = NotificationBuilder::new()
-  ///     .with_expiry(Duration::from_secs(30));
+  ///     .with_expiry(DateAndTime::from_duration(Duration::from_secs(30)).unwrap());
   /// }
   /// ```
-  pub fn with_expiry(mut self, expiry: Duration) -> Self {
+  pub fn with_expiry(mut self, expiry: DateAndTime) -> Self {
     self.expiry = Some(expiry);
     self
   }
@@ -335,17 +335,8 @@ impl NotificationBuilder {
       failed_event_handler_token = Some(token);
     }
 
-    if let Some(x) = self.expiry {
-      let calendar = Calendar::new()?;
-
-      if x.as_secs() > i32::MAX as u64 {
-        return Err(NotifError::DurationTooLong);
-      }
-
-      calendar.AddSeconds(x.as_secs() as i32)?;
-
-      let dt = calendar.GetDateTime()?;
-
+    if let Some(dt) = self.expiry {
+      let dt = dt.datetime()?;
       toast
         .SetExpirationTime(&PropertyValue::CreateDateTime(dt)?.cast::<IReference<DateTime>>()?)?;
     }

@@ -4,7 +4,7 @@ use win32_notif::{
   notification::{
     audio::{Audio, Src},
     visual::Text,
-    ToastDuration,
+    DateAndTime, ToastDuration,
   },
   NotificationBuilder, ToastsNotifier,
 };
@@ -19,7 +19,7 @@ fn main() {
       "This will automatically vanish (exp: 10secs)!",
     ))
     .with_duration(ToastDuration::Short)
-    .with_expiry(Duration::from_secs(10))
+    .with_expiry(DateAndTime::from_duration(Duration::from_secs(10)).unwrap())
     .build(0, &notifier, "01", "ahq")
     .expect("Unable to build notification");
 

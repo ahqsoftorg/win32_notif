@@ -4,6 +4,7 @@ use win32_notif::{
   notification::{
     actions::{action::ActivationType, ActionButton, Input},
     visual::Text,
+    DateAndTime,
   },
   NotificationActivatedEventHandler, NotificationBuilder, ToastsNotifier,
 };
@@ -29,7 +30,7 @@ fn main() {
       Ok(())
     }))
     // Notification will be gone after 5 secs
-    .with_expiry(Duration::from_secs(5))
+    .with_expiry(DateAndTime::from_duration(Duration::from_secs(5)).unwrap())
     // sequence: a custom defined id (never used)
     // tag, group: Unique notification identifier
     // Notifier, ofc you its the notifier

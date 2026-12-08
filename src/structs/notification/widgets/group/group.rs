@@ -1,3 +1,5 @@
+use std::ops::{Deref, DerefMut};
+
 use crate::{
   notification::{visual::VisualElement, ToastVisualableXML},
   ToXML,
@@ -11,6 +13,20 @@ pub struct Group {
   subgroups: Vec<Box<dyn SubgroupXML>>,
 }
 
+impl Deref for Group {
+  type Target = Vec<Box<dyn SubgroupXML>>;
+
+  fn deref(&self) -> &Self::Target {
+    &self.subgroups
+  }
+}
+
+impl DerefMut for Group {
+  fn deref_mut(&mut self) -> &mut Self::Target {
+    &mut self.subgroups
+  }
+}
+
 impl VisualElement for Group {}
 impl ToastVisualableXML for Group {}
 
@@ -19,7 +35,7 @@ impl Group {
     Self::default()
   }
 
-  pub fn with_subgroup<T: SubgroupXML + 'static>(mut self, subgroup: T) -> Self {
+  pub fn subgroup<T: SubgroupXML + 'static>(mut self, subgroup: T) -> Self {
     self.subgroups.push(Box::new(subgroup));
     self
   }

@@ -10,7 +10,9 @@ pub struct SubGroup {
   text_stacking: Option<&'static str>,
 }
 
+#[derive(Debug, Clone, Copy, Default)]
 pub enum AdaptiveSubgroupTextStacking {
+  #[default]
   Default,
   Top,
   Center,

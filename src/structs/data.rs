@@ -1,7 +1,11 @@
+use std::ops::Deref;
+
 use windows::UI::Notifications::NotificationData;
 
 use crate::NotifError;
 
+#[repr(transparent)]
+#[derive(Clone, Debug, Eq, PartialEq)]
 pub struct NotificationDataSet {
   _inner: NotificationData,
 }
@@ -19,5 +23,13 @@ impl NotificationDataSet {
 
   pub fn inner_win32_type(&self) -> &NotificationData {
     &self._inner
+  }
+}
+
+impl Deref for NotificationDataSet {
+  type Target = NotificationData;
+
+  fn deref(&self) -> &Self::Target {
+    self.inner_win32_type()
   }
 }

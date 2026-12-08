@@ -2,6 +2,7 @@ use crate::utils::escape::escape;
 
 use crate::ToXML;
 
+#[derive(Debug, Clone)]
 /// Learn more about it here
 /// <https://learn.microsoft.com/en-us/uwp/schemas/tiles/toastschema/element-header>
 pub struct Header {
@@ -38,7 +39,7 @@ impl ToXML for Header {
   }
 }
 
-#[derive(Default)]
+#[derive(Default, Debug, Clone, Copy)]
 /// Learn more about it here
 /// <https://learn.microsoft.com/en-us/uwp/schemas/tiles/toastschema/element-header>
 pub enum HeaderActivationType {

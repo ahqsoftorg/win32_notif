@@ -1,4 +1,4 @@
-use std::{sync::Arc, thread};
+use std::{ops::Deref, sync::Arc, thread};
 
 use windows::{
   core::HSTRING,
@@ -28,9 +28,18 @@ use super::NotificationDataSet;
 
 mod activator;
 
+#[derive(Debug, Clone)]
 pub struct ToastsNotifier {
   _inner: ToastNotifier,
   app_id: Arc<Box<str>>,
+}
+
+impl Deref for ToastsNotifier {
+  type Target = ToastNotifier;
+
+  fn deref(&self) -> &Self::Target {
+    &self._inner
+  }
 }
 
 impl ToastsNotifier {

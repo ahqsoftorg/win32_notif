@@ -1,3 +1,5 @@
+use std::ops::{Deref, DerefMut};
+
 use crate::notification::actions::ActionElement;
 use crate::notification::group::SubgroupXML;
 use crate::notification::visual::VisualElement;
@@ -8,8 +10,23 @@ use crate::notification::{ActionableXML, ToastVisualableXML};
 
 use super::visual::TextOrImageElement;
 
+#[derive(Debug, Clone)]
 pub struct RawXML {
   raw: String,
+}
+
+impl Deref for RawXML {
+  type Target = String;
+
+  fn deref(&self) -> &Self::Target {
+    &self.raw
+  }
+}
+
+impl DerefMut for RawXML {
+  fn deref_mut(&mut self) -> &mut Self::Target {
+    &mut self.raw
+  }
 }
 
 impl RawXML {

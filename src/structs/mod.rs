@@ -28,11 +28,14 @@ use windows_core::Interface;
 
 use crate::NotifError;
 
+#[derive(Debug, Clone, Copy, Default)]
 pub enum NotificationPriority {
+  #[default]
   Default,
   High,
 }
 
+#[derive(Debug, Clone, Copy)]
 pub enum NotificationMirroring {
   Allowed,
   Disallowed,
@@ -55,7 +58,7 @@ pub trait NotificationImpl {
 macro_rules! implement {
   (get $x:ident $y:ident HSTRING) => {
     fn $x(&self) -> Result<String, NotifError> {
-      Ok(self.notif().$y()?.to_string())
+      Ok(self.notif().$y()?.to_string_lossy())
     }
   };
 
@@ -122,7 +125,15 @@ pub trait ManageNotification {
 
 impl<T: NotificationImpl> ManageNotification for T {
   fn get_xml_content(&self) -> Option<String> {
-    Some(self.notif().Content().ok()?.GetXml().ok()?.to_string())
+    Some(
+      self
+        .notif()
+        .Content()
+        .ok()?
+        .GetXml()
+        .ok()?
+        .to_string_lossy(),
+    )
   }
 
   fn set_expiration(&self, expires: Duration) -> Result<(), NotifError> {

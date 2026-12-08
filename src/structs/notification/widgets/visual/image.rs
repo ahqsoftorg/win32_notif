@@ -4,6 +4,7 @@ use crate::{notification::ToastVisualableXML, ToXML};
 
 use super::{TextOrImageElement, VisualElement};
 
+#[derive(Debug, Clone, Copy)]
 /// Learn more here
 /// <https://learn.microsoft.com/en-us/uwp/schemas/tiles/toastschema/element-image#attributes>
 pub enum Placement {
@@ -22,7 +23,7 @@ impl ToString for Placement {
   }
 }
 
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Copy)]
 pub enum ImageCrop {
   #[default]
   Default,
@@ -40,7 +41,7 @@ impl ToString for ImageCrop {
   }
 }
 
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Copy)]
 pub enum AdaptiveImageAlign {
   #[default]
   Default,
@@ -62,6 +63,7 @@ impl ToString for AdaptiveImageAlign {
   }
 }
 
+#[derive(Debug, Clone)]
 #[allow(non_snake_case)]
 /// Learn more here
 /// <https://learn.microsoft.com/en-us/uwp/schemas/tiles/toastschema/element-image>

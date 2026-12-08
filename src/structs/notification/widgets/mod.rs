@@ -7,6 +7,7 @@ pub mod group;
 pub mod header;
 pub mod visual;
 
+#[derive(Debug, Clone, Copy)]
 pub enum AdaptiveText<'a> {
   BindTo(&'a str),
   Text(&'a str),

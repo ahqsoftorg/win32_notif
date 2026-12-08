@@ -36,7 +36,7 @@ windows-core = "^0.101"
 windows-registry = { version = "^0.101", optional = true }
 
 [features]
-default = ["unsafe"]
+default = []
 
 # Register your AUMID in win32 registry
 registration = ["dep:windows-registry"]
